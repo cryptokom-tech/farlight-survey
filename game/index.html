@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farlight Survey — chart the Kestrel Reach</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="shell">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark"></span>
+      <span id="brand-name">FARLIGHT SURVEY</span>
+      <span id="brand-sub">SV Meridian · Kestrel Reach chart</span>
+    </div>
+    <div id="gauges">
+      <div class="gauge" id="gauge-fuel">
+        <span class="gauge-label">FUEL</span>
+        <span class="gauge-bar"><span class="gauge-fill" id="fuel-fill"></span></span>
+        <span class="gauge-num" id="fuel-num">100</span>
+      </div>
+      <div class="gauge" id="gauge-hull">
+        <span class="gauge-label">HULL</span>
+        <span class="gauge-bar"><span class="gauge-fill" id="hull-fill"></span></span>
+        <span class="gauge-num" id="hull-num">100</span>
+      </div>
+      <div class="gauge" id="gauge-science">
+        <span class="gauge-label">SCIENCE</span>
+        <span class="gauge-num big" id="science-num">0</span>
+        <span class="gauge-goal" id="science-goal">/ 120</span>
+      </div>
+      <div class="gauge" id="gauge-day">
+        <span class="gauge-label">MISSION DAY</span>
+        <span class="gauge-num big" id="day-num">1</span>
+        <span class="gauge-goal" id="day-goal">/ 30</span>
+      </div>
+    </div>
+  </header>
+  <main id="stage">
+    <canvas id="chart" aria-label="Star chart of the Kestrel Reach: pilot the survey ship Meridian with WASD, scan with Space, survey worlds with E"></canvas>
+    <div id="banner" hidden></div>
+    <div id="overlay" hidden></div>
+  </main>
+  <aside id="panel">
+    <section id="objective-box">
+      <h2>SURVEY ORDERS</h2>
+      <p id="objective">Chart worlds for science. Reach <b>120 science</b>, then dock at <b>Port Meridian</b> before day 30.</p>
+    </section>
+    <section id="target-box">
+      <h2>NAV TARGET</h2>
+      <div id="target-body">No course plotted. Click a world, or press <b>Space</b> to scan.</div>
+    </section>
+    <section id="log-box">
+      <h2>DISCOVERY LOG</h2>
+      <ol id="log-list"></ol>
+    </section>
+    <section id="keys-box">
+      <h2>HELM</h2>
+      <p><b>WASD / arrows</b> thrust · <b>Shift</b> boost · <b>Space</b> scan pulse<br>
+      <b>E</b> survey / dock · <b>Click</b> plot course · <b>R</b> new chart</p>
+    </section>
+  </aside>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

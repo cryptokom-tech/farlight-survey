@@ -1,0 +1,86 @@
+/* Farlight Survey — survey-console styling: deep space ink, brass and signal cyan. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #05070f; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #dfe8f5; }
+
+#shell {
+  display: grid; height: 100vh;
+  grid-template-columns: 1fr 318px;
+  grid-template-rows: 58px 1fr;
+  grid-template-areas: "top top" "stage panel";
+}
+#topbar {
+  grid-area: top; display: flex; align-items: center; gap: 22px;
+  padding: 0 16px; background: linear-gradient(180deg, #0d1526, #0a1020);
+  border-bottom: 1px solid #22345c;
+}
+#brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+#brand-mark {
+  width: 12px; height: 12px; border-radius: 50%; align-self: center;
+  background: radial-gradient(circle at 35% 35%, #ffe9a8, #e8a33d 70%);
+  box-shadow: 0 0 10px #e8a33d88;
+}
+#brand-name { font-size: 19px; font-weight: 800; letter-spacing: 2.5px; color: #f4e9c8; }
+#brand-sub { font-size: 11.5px; letter-spacing: 1px; color: #8fa6c9; text-transform: uppercase; }
+
+#gauges { display: flex; gap: 26px; margin-left: auto; align-items: center; }
+.gauge { display: flex; align-items: center; gap: 8px; }
+.gauge-label { font-size: 10.5px; font-weight: 700; letter-spacing: 1.6px; color: #8fa6c9; }
+.gauge-bar { width: 118px; height: 11px; border: 1px solid #33507f; border-radius: 6px; background: #0a1224; overflow: hidden; }
+.gauge-fill { display: block; height: 100%; width: 100%; border-radius: 5px; transition: width .25s; }
+#fuel-fill { background: linear-gradient(90deg, #d97b2f, #f2b04e); }
+#hull-fill { background: linear-gradient(90deg, #2f9e8f, #57d9c0); }
+.gauge-num { font-size: 15px; font-weight: 800; color: #f4e9c8; min-width: 30px; }
+.gauge-num.big { font-size: 21px; }
+.gauge-goal { font-size: 12px; color: #8fa6c9; }
+.gauge.low .gauge-num { color: #ff8a7a; }
+.gauge.low .gauge-bar { border-color: #8a3a32; }
+
+#stage { grid-area: stage; position: relative; min-width: 0; }
+#chart { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+#banner[hidden], #overlay[hidden] { display: none; }
+#banner {
+  position: absolute; left: 50%; top: 54px; transform: translateX(-50%);
+  max-width: 78%; text-align: center; padding: 12px 26px;
+  background: rgba(8, 16, 34, .92); border: 1px solid #e8a33d; border-radius: 10px;
+  box-shadow: 0 0 26px rgba(232, 163, 61, .35);
+}
+#banner .banner-kicker { font-size: 11px; letter-spacing: 3px; color: #f2b04e; font-weight: 800; }
+#banner .banner-title { font-size: 23px; font-weight: 800; color: #fdf6df; margin: 2px 0; }
+#banner .banner-sub { font-size: 13.5px; color: #b9cbe8; }
+
+#overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px; text-align: center;
+  background: radial-gradient(ellipse at center, rgba(6, 10, 22, .55), rgba(3, 5, 12, .93));
+  padding: 24px;
+}
+#overlay h1 { margin: 0; font-size: 44px; letter-spacing: 6px; color: #f4e9c8; }
+#overlay h2 { margin: 0; font-size: 17px; letter-spacing: 3px; color: #f2b04e; font-weight: 800; }
+#overlay p { margin: 4px 0; max-width: 620px; font-size: 15.5px; line-height: 1.55; color: #c9d8f0; }
+#overlay .ledger { font-size: 16px; color: #fdf6df; line-height: 1.7; }
+#overlay .press { margin-top: 12px; font-size: 14px; letter-spacing: 1.5px; color: #8fa6c9; }
+#overlay .press b { color: #f4e9c8; }
+
+#panel {
+  grid-area: panel; display: flex; flex-direction: column; gap: 0;
+  background: #0a1020; border-left: 1px solid #22345c; overflow: hidden;
+}
+#panel section { padding: 12px 16px; border-bottom: 1px solid #18294a; }
+#panel h2 { margin: 0 0 7px; font-size: 11px; letter-spacing: 2.4px; color: #f2b04e; font-weight: 800; }
+#panel p { margin: 0; font-size: 13px; line-height: 1.5; color: #b9cbe8; }
+#panel b { color: #f4e9c8; }
+#target-body { font-size: 13px; line-height: 1.55; color: #b9cbe8; }
+#target-body .t-name { font-size: 16px; font-weight: 800; color: #fdf6df; }
+#target-body .t-kind { color: #7fd8e8; font-weight: 700; }
+#target-body .warn { color: #ff8a7a; font-weight: 700; }
+#log-box { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#log-list { margin: 0; padding: 0 0 0 18px; overflow-y: auto; font-size: 12.8px; line-height: 1.5; color: #c9d8f0; }
+#log-list li { margin-bottom: 7px; }
+#log-list .l-day { color: #8fa6c9; font-size: 11px; letter-spacing: .5px; }
+#log-list .l-name { color: #fdf6df; font-weight: 700; }
+#log-list .l-sci { color: #f2b04e; font-weight: 800; }
+#log-list .l-note { color: #9db4d6; }
+#keys-box p { font-size: 12px; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
